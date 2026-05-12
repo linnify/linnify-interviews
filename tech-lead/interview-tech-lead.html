@@ -1,0 +1,2544 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Interviu Tech Lead · Linnify</title>
+<style>
+  :root {
+    --bg: #FAFAF7;
+    --bg-card: #FFFFFF;
+    --bg-subtle: #F4F4F0;
+    --border: #E6E4DD;
+    --border-strong: #D4D2CB;
+    --text: #1A1A1A;
+    --text-muted: #6B6B66;
+    --text-faint: #9A9A93;
+    --primary: #2D3FD3;
+    --primary-soft: #EEF0FF;
+    --success: #0F8754;
+    --success-soft: #E7F6EE;
+    --danger: #C8323A;
+    --danger-soft: #FBEBEC;
+    --warning: #A56300;
+    --warning-soft: #FBF1DC;
+    --accent: #6B4FBB;
+    --shadow-sm: 0 1px 2px rgba(0,0,0,0.04);
+    --shadow-md: 0 2px 8px rgba(0,0,0,0.06);
+    --radius: 10px;
+    --radius-lg: 16px;
+    --font-sans: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --font-mono: ui-monospace, "SF Mono", Menlo, Monaco, Consolas, monospace;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+  body {
+    font-family: var(--font-sans);
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    font-size: 15px;
+  }
+
+  /* ===== Header & Nav ===== */
+  .header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(250, 250, 247, 0.92);
+    backdrop-filter: saturate(180%) blur(12px);
+    -webkit-backdrop-filter: saturate(180%) blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+  .header-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 14px 32px;
+    display: flex;
+    align-items: center;
+    gap: 28px;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 700;
+    font-size: 15px;
+    letter-spacing: -0.01em;
+  }
+  .brand-dot {
+    width: 22px; height: 22px;
+    background: var(--primary);
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 12px;
+    font-weight: 700;
+  }
+  .brand-sub { color: var(--text-muted); font-weight: 500; }
+  .nav {
+    display: flex;
+    gap: 4px;
+    margin-left: auto;
+  }
+  .nav a {
+    text-decoration: none;
+    color: var(--text-muted);
+    padding: 6px 12px;
+    border-radius: 6px;
+    font-size: 13.5px;
+    font-weight: 500;
+    transition: all 0.15s;
+  }
+  .nav a:hover { color: var(--text); background: var(--bg-subtle); }
+  .nav a.active { color: var(--primary); background: var(--primary-soft); }
+  .header-actions { display: flex; gap: 8px; align-items: center; }
+  .btn-icon {
+    border: 1px solid var(--border);
+    background: var(--bg-card);
+    border-radius: 8px;
+    padding: 6px 12px;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    color: var(--text-muted);
+    transition: all 0.15s;
+    font-family: inherit;
+  }
+  .btn-icon:hover { color: var(--text); border-color: var(--border-strong); }
+
+  /* ===== Container ===== */
+  .container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 48px 32px;
+  }
+
+  /* ===== Hero ===== */
+  .hero {
+    margin-bottom: 56px;
+  }
+  .hero-tag {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--primary);
+    background: var(--primary-soft);
+    padding: 4px 10px;
+    border-radius: 999px;
+    margin-bottom: 16px;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+  .hero h1 {
+    font-size: 42px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+    margin-bottom: 14px;
+  }
+  .hero p {
+    font-size: 17px;
+    color: var(--text-muted);
+    max-width: 720px;
+    line-height: 1.55;
+  }
+  .hero-stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    margin-top: 32px;
+  }
+  .stat {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 18px 20px;
+  }
+  .stat-label {
+    font-size: 11.5px;
+    color: var(--text-faint);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    font-weight: 600;
+    margin-bottom: 6px;
+  }
+  .stat-value {
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--text);
+    letter-spacing: -0.01em;
+  }
+  .stat-sub { font-size: 13px; color: var(--text-muted); margin-top: 2px; }
+
+  /* ===== Section Anatomy ===== */
+  section { scroll-margin-top: 72px; }
+  .section-eyebrow {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--primary);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+  .section-title {
+    font-size: 30px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    margin-bottom: 8px;
+  }
+  .section-lede {
+    font-size: 16px;
+    color: var(--text-muted);
+    max-width: 680px;
+    margin-bottom: 32px;
+  }
+  .section-divider {
+    height: 1px;
+    background: var(--border);
+    margin: 80px 0 56px;
+  }
+
+  /* ===== Role: Responsibilities Grid ===== */
+  .resp-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+  }
+  .resp-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 22px;
+    transition: all 0.18s;
+    position: relative;
+  }
+  .resp-card:hover {
+    border-color: var(--border-strong);
+    box-shadow: var(--shadow-md);
+    transform: translateY(-2px);
+  }
+  .resp-card-num {
+    position: absolute;
+    top: 18px;
+    right: 20px;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--text-faint);
+    font-weight: 600;
+  }
+  .resp-icon {
+    width: 36px; height: 36px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    margin-bottom: 14px;
+    background: var(--primary-soft);
+    color: var(--primary);
+  }
+  .resp-card h3 {
+    font-size: 16px;
+    font-weight: 700;
+    margin-bottom: 8px;
+    letter-spacing: -0.01em;
+  }
+  .resp-card p {
+    font-size: 13.5px;
+    color: var(--text-muted);
+    line-height: 1.55;
+  }
+  .resp-card ul {
+    list-style: none;
+    margin-top: 10px;
+  }
+  .resp-card ul li {
+    font-size: 13px;
+    color: var(--text-muted);
+    padding: 3px 0 3px 16px;
+    position: relative;
+  }
+  .resp-card ul li::before {
+    content: "›";
+    position: absolute;
+    left: 4px;
+    top: 2px;
+    color: var(--text-faint);
+    font-weight: 700;
+  }
+
+  /* ===== Two-column profile / antipattern ===== */
+  .two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    margin-top: 40px;
+  }
+  .panel {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 28px;
+  }
+  .panel.success { border-color: var(--success); background: var(--success-soft); }
+  .panel.danger { border-color: var(--danger); background: var(--danger-soft); }
+  .panel-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 18px;
+  }
+  .panel-pill {
+    font-size: 11px;
+    font-weight: 700;
+    padding: 3px 9px;
+    border-radius: 999px;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+  .panel.success .panel-pill { background: var(--success); color: white; }
+  .panel.danger .panel-pill { background: var(--danger); color: white; }
+  .panel h3 {
+    font-size: 19px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+  .panel ul { list-style: none; }
+  .panel ul li {
+    font-size: 14px;
+    padding: 7px 0 7px 24px;
+    position: relative;
+    line-height: 1.5;
+    color: var(--text);
+  }
+  .panel.success ul li::before {
+    content: "✓";
+    position: absolute;
+    left: 0;
+    top: 7px;
+    color: var(--success);
+    font-weight: 700;
+  }
+  .panel.danger ul li::before {
+    content: "✕";
+    position: absolute;
+    left: 0;
+    top: 7px;
+    color: var(--danger);
+    font-weight: 700;
+  }
+
+  /* ===== Timeline diagram ===== */
+  .timeline-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 28px;
+    margin-bottom: 36px;
+  }
+  .timeline-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 22px;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .timeline-title {
+    font-size: 17px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+  .timeline-meta { font-size: 13px; color: var(--text-muted); }
+  .timeline-toggle {
+    display: flex;
+    gap: 6px;
+    background: var(--bg-subtle);
+    border-radius: 8px;
+    padding: 3px;
+  }
+  .timeline-toggle button {
+    border: none;
+    background: transparent;
+    padding: 5px 12px;
+    font-size: 12.5px;
+    font-weight: 600;
+    border-radius: 6px;
+    cursor: pointer;
+    color: var(--text-muted);
+    font-family: inherit;
+    transition: all 0.15s;
+  }
+  .timeline-toggle button.active {
+    background: var(--bg-card);
+    color: var(--text);
+    box-shadow: var(--shadow-sm);
+  }
+  .timeline-bar {
+    display: flex;
+    height: 56px;
+    border-radius: 10px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    margin-bottom: 8px;
+  }
+  .timeline-block {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 4px 6px;
+    cursor: pointer;
+    transition: filter 0.15s;
+    text-align: center;
+    line-height: 1.2;
+    border-right: 1px solid rgba(255,255,255,0.18);
+    overflow: hidden;
+  }
+  .timeline-block:last-child { border-right: none; }
+  .timeline-block:hover { filter: brightness(1.06); }
+  .timeline-block .tb-num { font-size: 10px; opacity: 0.85; margin-bottom: 1px; }
+  .timeline-block .tb-time { font-size: 10.5px; opacity: 0.85; margin-top: 1px; }
+  .timeline-scale {
+    display: flex;
+    justify-content: space-between;
+    padding: 0 2px;
+    font-size: 10.5px;
+    color: var(--text-faint);
+    font-family: var(--font-mono);
+  }
+
+  /* ===== Section Cards (interview plan) ===== */
+  .plan-section {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 32px;
+    margin-bottom: 20px;
+    scroll-margin-top: 80px;
+  }
+  .plan-section.highlighted {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px var(--primary-soft);
+  }
+  .plan-header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 18px;
+    flex-wrap: wrap;
+  }
+  .plan-num {
+    width: 36px; height: 36px;
+    background: var(--text);
+    color: white;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 15px;
+    font-family: var(--font-mono);
+    flex-shrink: 0;
+  }
+  .plan-title {
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    flex: 1;
+    min-width: 200px;
+  }
+  .plan-badges { display: flex; gap: 6px; flex-wrap: wrap; }
+  .badge {
+    font-size: 11.5px;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: var(--bg-subtle);
+    color: var(--text-muted);
+    border: 1px solid var(--border);
+  }
+  .badge.time { color: var(--primary); background: var(--primary-soft); border-color: transparent; }
+  .badge.interviewer-a { color: var(--accent); background: #F0EBFA; border-color: transparent; }
+  .badge.interviewer-b { color: #B85C00; background: #FCEFE0; border-color: transparent; }
+
+  .plan-content { color: var(--text); }
+  .plan-content h4 {
+    font-size: 13px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--text-faint);
+    margin: 20px 0 10px;
+  }
+  .plan-content p { margin-bottom: 12px; }
+  .plan-content ul { list-style: none; }
+  .plan-content > ul > li {
+    padding: 6px 0 6px 20px;
+    position: relative;
+    line-height: 1.55;
+  }
+  .plan-content > ul > li::before {
+    content: "";
+    position: absolute;
+    left: 4px;
+    top: 14px;
+    width: 5px; height: 5px;
+    background: var(--text-faint);
+    border-radius: 50%;
+  }
+  .quote-box {
+    background: var(--bg-subtle);
+    border-left: 3px solid var(--primary);
+    padding: 14px 18px;
+    border-radius: 0 8px 8px 0;
+    font-style: italic;
+    color: var(--text);
+    margin: 14px 0;
+    font-size: 14.5px;
+    line-height: 1.55;
+  }
+  .quote-box strong { font-style: normal; color: var(--primary); font-weight: 600; }
+  .signals-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    margin-top: 16px;
+  }
+  .signal-box {
+    border-radius: 8px;
+    padding: 14px 16px;
+    border: 1px solid;
+  }
+  .signal-box.pos { background: var(--success-soft); border-color: rgba(15, 135, 84, 0.2); }
+  .signal-box.neg { background: var(--danger-soft); border-color: rgba(200, 50, 58, 0.2); }
+  .signal-box-title {
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: 8px;
+  }
+  .signal-box.pos .signal-box-title { color: var(--success); }
+  .signal-box.neg .signal-box-title { color: var(--danger); }
+  .signal-box ul { list-style: none; }
+  .signal-box ul li {
+    font-size: 13px;
+    padding: 3px 0 3px 18px;
+    position: relative;
+    line-height: 1.5;
+  }
+  .signal-box.pos ul li::before {
+    content: "+"; position: absolute; left: 4px; top: 3px;
+    color: var(--success); font-weight: 700;
+  }
+  .signal-box.neg ul li::before {
+    content: "−"; position: absolute; left: 4px; top: 3px;
+    color: var(--danger); font-weight: 700;
+  }
+  .scenario {
+    background: var(--bg-subtle);
+    border-radius: 8px;
+    padding: 16px 18px;
+    margin: 12px 0;
+    border-left: 3px solid var(--accent);
+  }
+  .scenario-num {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--accent);
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    margin-bottom: 4px;
+  }
+  .scenario-q {
+    font-size: 14.5px;
+    line-height: 1.55;
+    margin-bottom: 8px;
+  }
+  .scenario-look {
+    font-size: 13px;
+    color: var(--text-muted);
+    padding-left: 12px;
+    border-left: 2px solid var(--border);
+  }
+  .scenario-look strong { color: var(--text); font-weight: 600; }
+
+  /* ===== Cloud agnostic mapping diagram ===== */
+  .cloud-map {
+    display: grid;
+    grid-template-columns: 1fr 60px 1fr;
+    gap: 12px;
+    align-items: center;
+    margin: 16px 0;
+    padding: 16px;
+    background: var(--bg-subtle);
+    border-radius: 10px;
+  }
+  .cloud-col-header {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--text-muted);
+    margin-bottom: 8px;
+    text-align: center;
+  }
+  .cloud-list { display: flex; flex-direction: column; gap: 6px; }
+  .cloud-pill {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 6px 10px;
+    font-size: 12.5px;
+    font-family: var(--font-mono);
+    text-align: center;
+  }
+  .cloud-arrow {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    align-items: center;
+    color: var(--text-faint);
+    font-size: 16px;
+    padding-top: 28px;
+  }
+
+  /* ===== Scoring ===== */
+  .scoring-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 32px;
+    margin-bottom: 24px;
+  }
+  .scoring-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .score-row {
+    display: grid;
+    grid-template-columns: 200px 1fr 50px;
+    gap: 16px;
+    align-items: center;
+    padding: 14px 12px;
+    border-radius: 8px;
+    transition: background 0.15s;
+  }
+  .score-row:hover { background: var(--bg-subtle); }
+  .score-label {
+    font-size: 14px;
+    font-weight: 600;
+  }
+  .score-buttons {
+    display: flex;
+    gap: 6px;
+  }
+  .score-btn {
+    flex: 1;
+    border: 1px solid var(--border);
+    background: var(--bg-card);
+    border-radius: 6px;
+    padding: 9px 0;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    color: var(--text-muted);
+    transition: all 0.12s;
+    font-family: inherit;
+  }
+  .score-btn:hover { border-color: var(--primary); color: var(--primary); }
+  .score-btn.active {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: white;
+  }
+  .score-val {
+    font-family: var(--font-mono);
+    font-weight: 700;
+    text-align: right;
+    font-size: 14px;
+    color: var(--text);
+  }
+
+  .score-summary {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 16px;
+    margin-top: 28px;
+    padding-top: 24px;
+    border-top: 1px solid var(--border);
+  }
+  .summary-stat {
+    text-align: center;
+    padding: 18px;
+    border-radius: 10px;
+    background: var(--bg-subtle);
+  }
+  .summary-stat-label {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--text-faint);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: 6px;
+  }
+  .summary-stat-value {
+    font-size: 28px;
+    font-weight: 700;
+    font-family: var(--font-mono);
+    letter-spacing: -0.02em;
+  }
+  .summary-stat-sub { font-size: 12px; color: var(--text-muted); margin-top: 4px; }
+
+  .recommendation {
+    text-align: center;
+    padding: 24px;
+    border-radius: 12px;
+    background: var(--bg-subtle);
+    margin-top: 16px;
+    border: 1px solid var(--border);
+  }
+  .recommendation.go { background: var(--success-soft); border-color: var(--success); }
+  .recommendation.discuss { background: var(--warning-soft); border-color: var(--warning); }
+  .recommendation.no { background: var(--danger-soft); border-color: var(--danger); }
+  .recommendation-title {
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    margin-bottom: 4px;
+  }
+  .recommendation.go .recommendation-title { color: var(--success); }
+  .recommendation.discuss .recommendation-title { color: var(--warning); }
+  .recommendation.no .recommendation-title { color: var(--danger); }
+  .recommendation-sub { font-size: 14px; color: var(--text-muted); }
+
+  /* ===== Red flags checklist ===== */
+  .checklist {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .checklist label {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 10px 12px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background 0.12s;
+    user-select: none;
+  }
+  .checklist label:hover { background: var(--bg-subtle); }
+  .checklist input[type="checkbox"] {
+    width: 18px; height: 18px;
+    accent-color: var(--danger);
+    margin-top: 2px;
+    cursor: pointer;
+  }
+  .checklist label.checked { color: var(--danger); }
+  .checklist label.checked span { text-decoration: line-through; opacity: 0.85; }
+  .red-flag-counter {
+    margin-top: 16px;
+    padding: 14px 18px;
+    background: var(--danger-soft);
+    border-radius: 8px;
+    font-size: 14px;
+    border: 1px solid rgba(200, 50, 58, 0.2);
+    color: var(--danger);
+    font-weight: 600;
+  }
+  .red-flag-counter.empty {
+    background: var(--success-soft);
+    border-color: rgba(15, 135, 84, 0.2);
+    color: var(--success);
+  }
+
+  /* ===== Pre-interview notes ===== */
+  .prep-list {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-top: 16px;
+  }
+  .prep-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 14px;
+    background: var(--bg-card);
+    border-radius: 8px;
+    border: 1px solid var(--border);
+  }
+  .prep-num {
+    width: 24px; height: 24px;
+    background: var(--primary-soft);
+    color: var(--primary);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 12px;
+    flex-shrink: 0;
+  }
+  .prep-item p { font-size: 13.5px; line-height: 1.5; }
+
+  /* ===== Footer ===== */
+  .footer {
+    margin-top: 80px;
+    padding: 32px 0;
+    border-top: 1px solid var(--border);
+    color: var(--text-faint);
+    font-size: 13px;
+    text-align: center;
+  }
+
+  /* ===== Responsive ===== */
+  @media (max-width: 900px) {
+    .resp-grid { grid-template-columns: 1fr 1fr; }
+    .two-col { grid-template-columns: 1fr; }
+    .hero-stats { grid-template-columns: 1fr 1fr; }
+    .signals-grid { grid-template-columns: 1fr; }
+    .score-row { grid-template-columns: 1fr; }
+    .score-val { text-align: left; }
+    .prep-list { grid-template-columns: 1fr; }
+    .score-summary { grid-template-columns: 1fr; }
+    .hero h1 { font-size: 32px; }
+    .container { padding: 32px 20px; }
+    .nav { display: none; }
+  }
+  @media (max-width: 600px) {
+    .resp-grid { grid-template-columns: 1fr; }
+    .hero-stats { grid-template-columns: 1fr; }
+    .cloud-map { grid-template-columns: 1fr; }
+    .cloud-arrow { padding-top: 0; flex-direction: row; }
+  }
+
+  /* ===== Candidate info card ===== */
+  .candidate-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 24px 28px;
+    margin-top: 32px;
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1fr 1fr;
+    gap: 18px;
+  }
+  .field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .field-label {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--text-faint);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+  .field input {
+    border: none;
+    border-bottom: 1.5px solid var(--border);
+    background: transparent;
+    padding: 6px 0;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--text);
+    font-family: inherit;
+    outline: none;
+    transition: border-color 0.15s;
+  }
+  .field input:focus { border-bottom-color: var(--primary); }
+  .field input::placeholder { color: var(--text-faint); font-weight: 400; }
+
+  /* ===== Note inputs ===== */
+  .note-box {
+    margin-top: 24px;
+    background: #FFFBF0;
+    border: 1px solid #F0E5C0;
+    border-radius: 10px;
+    padding: 16px 18px;
+  }
+  .note-label {
+    font-size: 11.5px;
+    font-weight: 700;
+    color: #8A6E1A;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .note-label::before {
+    content: "✎";
+    font-size: 13px;
+  }
+  .note-area {
+    width: 100%;
+    border: none;
+    background: transparent;
+    font-family: inherit;
+    font-size: 14px;
+    line-height: 1.55;
+    color: var(--text);
+    resize: vertical;
+    min-height: 60px;
+    outline: none;
+  }
+  .note-area::placeholder { color: var(--text-faint); font-style: italic; }
+
+  .score-row .score-note {
+    grid-column: 1 / -1;
+    border: none;
+    background: var(--bg-subtle);
+    border-radius: 6px;
+    padding: 8px 12px;
+    font-size: 13px;
+    color: var(--text);
+    font-family: inherit;
+    outline: none;
+    margin-top: 6px;
+    transition: background 0.15s;
+  }
+  .score-row .score-note:focus { background: #FFFBF0; }
+  .score-row { grid-template-rows: auto auto; }
+  .score-row > .score-label,
+  .score-row > .score-buttons,
+  .score-row > .score-val { grid-row: 1; }
+
+  /* ===== Overview section ===== */
+  .overview-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    margin-bottom: 20px;
+  }
+  .overview-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 24px;
+  }
+  .overview-card.full { grid-column: 1 / -1; }
+  .overview-card h3 {
+    font-size: 16px;
+    font-weight: 700;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .overview-icon {
+    width: 28px; height: 28px;
+    border-radius: 7px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    font-weight: 700;
+  }
+  .overview-icon.green { background: var(--success-soft); color: var(--success); }
+  .overview-icon.red { background: var(--danger-soft); color: var(--danger); }
+  .overview-icon.blue { background: var(--primary-soft); color: var(--primary); }
+  .overview-card textarea {
+    width: 100%;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 12px 14px;
+    font-family: inherit;
+    font-size: 14px;
+    line-height: 1.6;
+    color: var(--text);
+    resize: vertical;
+    min-height: 100px;
+    outline: none;
+    background: var(--bg);
+    transition: border-color 0.15s, background 0.15s;
+  }
+  .overview-card textarea:focus {
+    border-color: var(--primary);
+    background: var(--bg-card);
+  }
+
+  /* ===== Export bar ===== */
+  .export-bar {
+    background: linear-gradient(135deg, #1A1F3A, #2D3FD3);
+    border-radius: var(--radius-lg);
+    padding: 28px 32px;
+    margin-top: 32px;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+  .export-bar-text h3 {
+    font-size: 19px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    margin-bottom: 4px;
+  }
+  .export-bar-text p {
+    font-size: 14px;
+    opacity: 0.8;
+    max-width: 500px;
+  }
+  .export-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+  .btn-primary {
+    background: white;
+    color: var(--primary);
+    border: none;
+    border-radius: 8px;
+    padding: 10px 18px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: inherit;
+    transition: transform 0.12s, box-shadow 0.12s;
+  }
+  .btn-primary:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+  }
+  .btn-ghost {
+    background: rgba(255,255,255,0.12);
+    color: white;
+    border: 1px solid rgba(255,255,255,0.22);
+    border-radius: 8px;
+    padding: 10px 18px;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    font-family: inherit;
+    transition: background 0.12s;
+  }
+  .btn-ghost:hover { background: rgba(255,255,255,0.2); }
+
+  /* ===== Autosave indicator ===== */
+  .save-indicator {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    color: var(--success);
+    font-weight: 500;
+    margin-left: 12px;
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+  .save-indicator.visible { opacity: 1; }
+  .save-indicator::before {
+    content: "";
+    width: 6px; height: 6px;
+    background: var(--success);
+    border-radius: 50%;
+  }
+
+  @media (max-width: 900px) {
+    .candidate-card { grid-template-columns: 1fr 1fr; }
+    .overview-grid { grid-template-columns: 1fr; }
+    .export-bar { flex-direction: column; align-items: flex-start; }
+  }
+  @media (max-width: 600px) {
+    .candidate-card { grid-template-columns: 1fr; }
+  }
+
+  /* ===== Print ===== */
+  @media print {
+    .header, .nav, .header-actions, .timeline-toggle, .export-bar { display: none; }
+    body { background: white; font-size: 11pt; }
+    .container { padding: 0; max-width: 100%; }
+    .plan-section, .resp-card, .panel, .scoring-card, .timeline-card {
+      break-inside: avoid;
+      box-shadow: none;
+    }
+    .hero h1 { font-size: 24pt; }
+    .note-box { background: #FFFBF0 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  }
+</style>
+</head>
+<body>
+
+<header class="header">
+  <div class="header-inner">
+    <div class="brand">
+      <div class="brand-dot">L</div>
+      <span>Linnify</span>
+      <span class="brand-sub">· Interviu Tech Lead</span>
+    </div>
+    <nav class="nav">
+      <a href="#rol" class="nav-link">Rolul</a>
+      <a href="#plan" class="nav-link">Plan Interviu</a>
+      <a href="#scoring" class="nav-link">Scoring</a>
+      <a href="#concluzii" class="nav-link">Concluzii</a>
+      <a href="#pregatire" class="nav-link">Pregătire</a>
+    </nav>
+    <div class="header-actions">
+      <button class="btn-icon" onclick="window.print()">Print</button>
+    </div>
+  </div>
+</header>
+
+<div class="container">
+
+  <!-- ===== HERO ===== -->
+  <div class="hero">
+    <span class="hero-tag">Ghid pentru intervievatori</span>
+    <h1>Interviu Tech Lead</h1>
+    <p>Tech Lead-ul este unul dintre cele mai complexe roluri din Linnify. Acest ghid te ajută să verifici cu acuratețe profilul tehnic și capacitatea de leadership a candidatului, într-un cadru de 60–90 minute, cu doi intervievatori.</p>
+
+    <div class="hero-stats">
+      <div class="stat">
+        <div class="stat-label">Durată</div>
+        <div class="stat-value">60–90 min</div>
+        <div class="stat-sub">90 min recomandat</div>
+      </div>
+      <div class="stat">
+        <div class="stat-label">Format</div>
+        <div class="stat-value">Discuție + Whiteboard</div>
+        <div class="stat-sub">System design + DB schema</div>
+      </div>
+      <div class="stat">
+        <div class="stat-label">Focus</div>
+        <div class="stat-value">70% Tehnic / 30% Lead</div>
+        <div class="stat-sub">Verificare de profunzime</div>
+      </div>
+      <div class="stat">
+        <div class="stat-label">Intervievatori</div>
+        <div class="stat-value">2 persoane</div>
+        <div class="stat-sub">A: tehnic · B: AI &amp; lead</div>
+      </div>
+    </div>
+
+    <div class="candidate-card">
+      <div class="field">
+        <div class="field-label">Candidat</div>
+        <input type="text" data-key="candidate-name" placeholder="Nume și prenume">
+      </div>
+      <div class="field">
+        <div class="field-label">Intervievator A</div>
+        <input type="text" data-key="interviewer-a" placeholder="Nume">
+      </div>
+      <div class="field">
+        <div class="field-label">Intervievator B</div>
+        <input type="text" data-key="interviewer-b" placeholder="Nume">
+      </div>
+      <div class="field">
+        <div class="field-label">Data <span class="save-indicator" id="save-indicator">salvat</span></div>
+        <input type="date" data-key="interview-date">
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== ROLE ===== -->
+  <section id="rol">
+    <div class="section-eyebrow">Profilul rolului</div>
+    <h2 class="section-title">Ce face un Tech Lead la Linnify</h2>
+    <p class="section-lede">Lucrează direct cu clientul și PM-ul, conduce o echipă cross-funcțională și răspunde pentru livrarea unei soluții custom la calitatea, în timpul și în bugetul promise. Apără simultan interesul clientului, sănătatea codului și sustenabilitatea echipei.</p>
+
+    <div class="resp-grid">
+      <div class="resp-card">
+        <div class="resp-card-num">01</div>
+        <div class="resp-icon">☁</div>
+        <h3>Arhitectură &amp; Cloud</h3>
+        <p>Proiectează arhitectura end-to-end. Decide ce servicii și de ce, cu trade-offs explicite.</p>
+        <ul>
+          <li>Stack principal: <strong>GCP</strong> (Cloud Run, Cloud Functions, Cloud SQL, Firestore, Pub/Sub, GCS)</li>
+          <li>Gândire cloud-agnostic — concepte, nu produse</li>
+          <li>Serverless vs containere, scaling, observability, securitate</li>
+        </ul>
+      </div>
+
+      <div class="resp-card">
+        <div class="resp-card-num">02</div>
+        <div class="resp-icon">⚡</div>
+        <h3>Full-stack Hands-on</h3>
+        <p>Preia un feature end-to-end: API → DB → web → mobile.</p>
+        <ul>
+          <li><strong>Node.js, TypeScript, React, Next.js, React Native</strong></li>
+          <li>Code review pragmatic, formator</li>
+          <li>Scrie cod pe care alți seniori îl iau ca model</li>
+        </ul>
+      </div>
+
+      <div class="resp-card">
+        <div class="resp-card-num">03</div>
+        <div class="resp-icon">⛁</div>
+        <h3>Baze de date</h3>
+        <p>Modelare relațională și NoSQL, alegere apărată cu argumente.</p>
+        <ul>
+          <li>SQL avansat, indexare strategică, query optimization</li>
+          <li>Migrare zero-downtime pe tabele mari</li>
+          <li>Trade-offs: normalizare, sharding, caching</li>
+        </ul>
+      </div>
+
+      <div class="resp-card">
+        <div class="resp-card-num">04</div>
+        <div class="resp-icon">⚙</div>
+        <h3>Infrastructure &amp; CI/CD</h3>
+        <p>Setează infrastructura și pipeline-urile de la zero.</p>
+        <ul>
+          <li><strong>Terraform</strong> — module, environments, state management</li>
+          <li><strong>GitHub Actions</strong> — build, test, gating, deploy</li>
+          <li>Secrets, IAM least-privilege, security scanning</li>
+        </ul>
+      </div>
+
+      <div class="resp-card">
+        <div class="resp-card-num">05</div>
+        <div class="resp-icon">✦</div>
+        <h3>AI &amp; Agentic Solutions</h3>
+        <p>A livrat agenți AI în producție — nu doar wrappere peste LLM.</p>
+        <ul>
+          <li><strong>Evals</strong> online/offline, golden sets, regression testing</li>
+          <li>Tracing (LangSmith, Langfuse, Phoenix), prompt registry</li>
+          <li>Cost &amp; latency optimization, model routing</li>
+        </ul>
+      </div>
+
+      <div class="resp-card">
+        <div class="resp-card-num">06</div>
+        <div class="resp-icon">⚡</div>
+        <h3>Productivitate cu unelte AI</h3>
+        <p>Folosește activ Claude Code, Cursor, Copilot — nu doar autocomplete.</p>
+        <ul>
+          <li>Scaffolding, refactoring, debug, code review</li>
+          <li>Aduce metodologii noi care cresc viteza</li>
+          <li>Definește standardele echipei pentru AI</li>
+        </ul>
+      </div>
+
+      <div class="resp-card">
+        <div class="resp-card-num">07</div>
+        <div class="resp-icon">◎</div>
+        <h3>Delivery &amp; Client</h3>
+        <p>Lucrează direct cu clientul și PM-ul, livrează în timeline.</p>
+        <ul>
+          <li>Estimează realist, apără cu argumente, negociază scope</li>
+          <li>Escaladează riscurile <strong>devreme</strong></li>
+          <li>Adaptează limbajul tehnic la audiență</li>
+        </ul>
+      </div>
+
+      <div class="resp-card">
+        <div class="resp-card-num">08</div>
+        <div class="resp-icon">⊕</div>
+        <h3>Tech Debt Management</h3>
+        <p>Nu lasă datoria tehnică să se acumuleze nedeclarată.</p>
+        <ul>
+          <li>Backlog vizibil, alocare conștientă în sprint</li>
+          <li>Distincție între debt deliberat și debt accidental</li>
+          <li>Justifică effort către client cu impact business</li>
+        </ul>
+      </div>
+
+      <div class="resp-card">
+        <div class="resp-card-num">09</div>
+        <div class="resp-icon">⇌</div>
+        <h3>Pragmatism &amp; Trade-offs</h3>
+        <p>Decide când e "perfect" și când e "good enough".</p>
+        <ul>
+          <li>Distincție: decizii reversibile vs ireversibile</li>
+          <li>Apără calitatea unde contează: DB, API, security</li>
+          <li>Bias spre value, nu spre eleganță pentru ego</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="two-col">
+      <div class="panel success">
+        <div class="panel-header">
+          <span class="panel-pill">Verde</span>
+          <h3>Profil ideal</h3>
+        </div>
+        <ul>
+          <li><strong>6+ ani</strong> experiență, din care <strong>2+ ani</strong> ca lead</li>
+          <li>2–3 proiecte custom end-to-end livrate ca lead</li>
+          <li>Experiență cu produse care au și componentă mobile</li>
+          <li>Cel puțin un proiect cu agenți AI <strong>în producție</strong></li>
+          <li>Confortabil pe GCP, AWS sau Azure (concepte > produse)</li>
+          <li>Comunicare clară în engleză cu clienții internaționali</li>
+          <li>Folosește activ unelte AI în munca zilnică</li>
+        </ul>
+      </div>
+
+      <div class="panel danger">
+        <div class="panel-header">
+          <span class="panel-pill">Roșu</span>
+          <h3>Anti-pattern (red flags)</h3>
+        </div>
+        <ul>
+          <li>"Depinde" la toate întrebările, fără să poată decide când e împins</li>
+          <li>AI/LLM în CV dar nu poate explica un eval framework</li>
+          <li>Nu face diferența între prototype și production code</li>
+          <li>Acuză tech debt-ul dar nu a făcut nimic concret</li>
+          <li>Vrea să rescrie totul de la zero ca primă reacție</li>
+          <li>Comunicare directă cu client = inexistentă sau evitată</li>
+          <li>Nu folosește unelte AI sau le folosește superficial</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <div class="section-divider"></div>
+
+  <!-- ===== PLAN ===== -->
+  <section id="plan">
+    <div class="section-eyebrow">Plan minut-cu-minut</div>
+    <h2 class="section-title">Plan de interviu</h2>
+    <p class="section-lede">90 minute structurate pe 7 secțiuni. Dă click pe un segment din timeline pentru a sări la secțiunea respectivă. Varianta scurtă de 60 min e la final.</p>
+
+    <!-- Timeline diagram -->
+    <div class="timeline-card">
+      <div class="timeline-header">
+        <div>
+          <div class="timeline-title">Timeline 90 minute</div>
+          <div class="timeline-meta">Click pe un segment pentru a naviga la secțiune</div>
+        </div>
+        <div class="timeline-toggle">
+          <button class="active" onclick="setTimeline(90, this)">90 min</button>
+          <button onclick="setTimeline(60, this)">60 min</button>
+        </div>
+      </div>
+
+      <div class="timeline-bar" id="timeline-bar"></div>
+      <div class="timeline-scale" id="timeline-scale"></div>
+    </div>
+
+    <!-- Section 1 -->
+    <article class="plan-section" id="sec-1">
+      <div class="plan-header">
+        <div class="plan-num">1</div>
+        <div class="plan-title">Intro &amp; context</div>
+        <div class="plan-badges">
+          <span class="badge time">5 min</span>
+          <span class="badge interviewer-a">Intervievator A</span>
+        </div>
+      </div>
+      <div class="plan-content">
+        <p>Prezentări scurte din partea voastră. Lasă-l să-și prezinte traseul.</p>
+        <div class="quote-box">
+          <strong>Întrebare deschidere:</strong> "Povestește-mi pe scurt despre cea mai complexă soluție pe care ai construit-o ca lead — context, stack, echipa, durata, ce ai învățat."
+        </div>
+        <p>Ascultă activ. <strong>Notează exemplele</strong> pe care le menționează — vei reveni la ele pe parcurs ("ai spus mai devreme că ai folosit X — cum ai decis?").</p>
+      </div>
+    </article>
+
+    <!-- Section 2 -->
+    <article class="plan-section" id="sec-2">
+      <div class="plan-header">
+        <div class="plan-num">2</div>
+        <div class="plan-title">System Design &amp; Cloud</div>
+        <div class="plan-badges">
+          <span class="badge time">25 min</span>
+          <span class="badge interviewer-a">Intervievator A</span>
+          <span class="badge">Whiteboard</span>
+        </div>
+      </div>
+      <div class="plan-content">
+        <h4>Exercițiu</h4>
+        <div class="quote-box">
+          Trebuie să construim un <strong>SaaS multi-tenant pentru un client B2B</strong>. Are web (Next.js), mobile (React Native), backend Node/TypeScript. Așteptăm <strong>50k utilizatori în 6 luni</strong>, scalare la <strong>500k în anul 2</strong>. Feature-uri cheie: SSO, dashboard real-time, export rapoarte, notificări push &amp; email. Arhitectează-l. Poți alege cloud-ul, dar argumentează.
+        </div>
+        <p>Lasă-l să deseneze. <strong>Nu-l întrerupe în primele 5–7 minute</strong> — vrei să vezi cum gândește singur.</p>
+
+        <h4>Probează pe</h4>
+        <ul>
+          <li><strong>Compute</strong>: Cloud Run vs GKE vs Cloud Functions — de ce alegerea lui?</li>
+          <li><strong>Database</strong>: relațional vs document vs hibrid — cum decide?</li>
+          <li><strong>Multi-tenancy</strong>: schema per tenant, row-level (RLS), sau separare fizică?</li>
+          <li><strong>Auth</strong>: build vs buy? Firebase Auth, Auth0, Cognito, Clerk?</li>
+          <li><strong>Async</strong>: Pub/Sub, Cloud Tasks, queues custom?</li>
+          <li><strong>Real-time</strong>: WebSockets, SSE, polling, Firebase Realtime?</li>
+          <li><strong>Observability</strong>: ce monitorizează, ce alerte are?</li>
+        </ul>
+
+        <h4>Pivot critic — cloud-agnostic</h4>
+        <div class="quote-box">
+          "Dacă mâine clientul ne cere să mutăm pe GCP (presupunând că a propus AWS) — ce mapezi 1-la-1 și ce ai schimba?"
+        </div>
+
+        <div class="cloud-map">
+          <div>
+            <div class="cloud-col-header">AWS</div>
+            <div class="cloud-list">
+              <div class="cloud-pill">Lambda / Fargate</div>
+              <div class="cloud-pill">RDS / Aurora</div>
+              <div class="cloud-pill">DynamoDB</div>
+              <div class="cloud-pill">SQS / SNS</div>
+              <div class="cloud-pill">S3 + CloudFront</div>
+              <div class="cloud-pill">Cognito</div>
+              <div class="cloud-pill">CloudWatch</div>
+            </div>
+          </div>
+          <div class="cloud-arrow">⇄<br>⇄</div>
+          <div>
+            <div class="cloud-col-header">GCP</div>
+            <div class="cloud-list">
+              <div class="cloud-pill">Cloud Run / GKE</div>
+              <div class="cloud-pill">Cloud SQL</div>
+              <div class="cloud-pill">Firestore</div>
+              <div class="cloud-pill">Pub/Sub + Cloud Tasks</div>
+              <div class="cloud-pill">GCS + Cloud CDN</div>
+              <div class="cloud-pill">Identity Platform</div>
+              <div class="cloud-pill">Cloud Logging + Monitoring</div>
+            </div>
+          </div>
+        </div>
+
+        <h4>Trade-offs explicite</h4>
+        <div class="quote-box">
+          "Care e decizia pe care ai luat-o aici și care s-ar putea să te coste în viitor? De ce ai luat-o totuși?"
+        </div>
+
+        <div class="signals-grid">
+          <div class="signal-box pos">
+            <div class="signal-box-title">Semnale pozitive</div>
+            <ul>
+              <li>Începe cu cerințe, nu cu tehnologii</li>
+              <li>Numește costuri și complexitate, nu doar capabilități</li>
+              <li>Are păreri puternice dar admite când nu știe</li>
+              <li>Distinge clar între MVP și scale point</li>
+              <li>Pune întrebări despre constrângeri</li>
+            </ul>
+          </div>
+          <div class="signal-box neg">
+            <div class="signal-box-title">Semnale negative</div>
+            <ul>
+              <li>Sare direct la Kubernetes / microservicii pentru orice</li>
+              <li>Nu vorbește deloc despre cost</li>
+              <li>"Cloud agnostic" în CV dar se pierde imediat</li>
+              <li>Arhitectură mult prea complexă pentru cerințe</li>
+              <li>Nu poate justifica nicio decizie</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- Section 3 -->
+    <article class="plan-section" id="sec-3">
+      <div class="plan-header">
+        <div class="plan-num">3</div>
+        <div class="plan-title">Baze de date</div>
+        <div class="plan-badges">
+          <span class="badge time">12 min</span>
+          <span class="badge interviewer-a">Intervievator A</span>
+          <span class="badge">Whiteboard</span>
+        </div>
+      </div>
+      <div class="plan-content">
+        <h4>Exercițiu</h4>
+        <div class="quote-box">
+          În SaaS-ul de mai sus, proiectează schema pentru un sistem de <strong>notificări</strong>: utilizatori, proiecte, channel-uri (email, push, in-app), preferințe per user, delivery status, retry policy.
+        </div>
+
+        <h4>Probează pe</h4>
+        <ul>
+          <li><strong>Indexare</strong>: ce coloane indexează, composite indexes, write cost vs read speed</li>
+          <li><strong>Soft delete &amp; GDPR</strong>: cum gestionează un "right to be forgotten"?</li>
+          <li><strong>Migrare hard</strong>: <em>"Tabela `notifications` are 50M rows. Adaugi o coloană NOT NULL. Cum, fără downtime?"</em> Caut: add nullable → backfill batched → default → constraint</li>
+          <li><strong>NoSQL alternative</strong>: <em>"Ai folosi Firestore pentru asta? Pentru ce parte da, pentru ce nu?"</em></li>
+          <li><strong>Retry &amp; idempotency</strong>: cum modelează retry-urile la livrare?</li>
+        </ul>
+
+        <div class="signal-box pos">
+          <div class="signal-box-title">Semnal verde</div>
+          <ul>
+            <li>Vorbește despre indexare ca trade-off explicit</li>
+            <li>Strategie clară pentru migrare progresivă</li>
+            <li>Separă storage-ul "hot" de "cold"</li>
+            <li>Modelează retry cu idempotency keys, nu cu "încercăm din nou"</li>
+          </ul>
+        </div>
+      </div>
+    </article>
+
+    <!-- Section 4 -->
+    <article class="plan-section" id="sec-4">
+      <div class="plan-header">
+        <div class="plan-num">4</div>
+        <div class="plan-title">AI &amp; Soluții Agentice</div>
+        <div class="plan-badges">
+          <span class="badge time">15 min</span>
+          <span class="badge interviewer-b">Intervievator B</span>
+          <span class="badge">Critică</span>
+        </div>
+      </div>
+      <div class="plan-content">
+        <h4>Întrebarea cea mai importantă din tot interviul</h4>
+        <div class="quote-box">
+          "Spune-mi despre un agent AI pe care l-ai construit. <strong>Nu un demo de hackathon</strong> — ceva ce a ajuns în producție sau aproape de producție."
+        </div>
+        <p>Lasă-l să povestească 2–3 minute, apoi <strong>sapă adânc</strong>:</p>
+
+        <ul>
+          <li><strong>Arhitectura agentului</strong> — ce tools avea? Memory? Planning loop? Single vs multi-agent?</li>
+          <li><strong>Evaluations</strong> — <em>"Cum măsurai dacă agentul devine mai bun sau mai rău? Online sau offline? Cine făcea dataset-ul?"</em> Caut: golden set, regression suite, LLM-as-judge calibrat uman</li>
+          <li><strong>Versioning prompt-uri</strong> — cum gestiona schimbările? Cum dădea rollback?</li>
+          <li><strong>Prompt vs cod</strong> — <em>"Când ai zis 'asta e problemă de prompt' vs 'asta e problemă de arhitectură'?"</em></li>
+          <li><strong>Cost &amp; latency</strong> — caching? Model routing (Haiku pentru clasificare, Opus pentru reasoning)? Batching?</li>
+          <li><strong>Colaborare cu AI engineer</strong> — cine deținea ce?</li>
+          <li><strong>Tracing</strong> — <em>"Cu ce făceai trace? Ce te-a învățat trace-ul?"</em> Caut: LangSmith, Langfuse, Phoenix</li>
+          <li><strong>Failure modes</strong> — ce eșecuri reale a văzut în prod și cum le-a gestionat?</li>
+          <li><strong>Unelte AI în echipă</strong> — <em>"Cum folosește echipa ta Claude Code / Cursor? Dă un workflow concret."</em></li>
+        </ul>
+
+        <div class="signals-grid">
+          <div class="signal-box pos">
+            <div class="signal-box-title">Verde — experiență reală</div>
+            <ul>
+              <li>Eval suite versionat în repo</li>
+              <li>Prompt registry cu rollback</li>
+              <li>Fallback chains, structured outputs cu retry</li>
+              <li>Observability dedicat LLM</li>
+              <li>Distincție clară între problemă de prompt și problemă de cod</li>
+            </ul>
+          </div>
+          <div class="signal-box neg">
+            <div class="signal-box-title">Roșu — doar entuziasm</div>
+            <ul>
+              <li>"Am pus un wrapper peste GPT-4 și am făcut un chatbot"</li>
+              <li>Nu poate vorbi despre evals concret</li>
+              <li>Nu știe cum dă rollback la un prompt</li>
+              <li>Nu a făcut tracing niciodată</li>
+              <li>Nu lucrează concret cu un AI engineer</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- Section 5 -->
+    <article class="plan-section" id="sec-5">
+      <div class="plan-header">
+        <div class="plan-num">5</div>
+        <div class="plan-title">DevOps &amp; Infrastructure</div>
+        <div class="plan-badges">
+          <span class="badge time">10 min</span>
+          <span class="badge interviewer-a">Intervievator A</span>
+          <span class="badge">Rapid-fire</span>
+        </div>
+      </div>
+      <div class="plan-content">
+        <p>Verifici că are scenariile interiorizate, nu să sape în detaliu.</p>
+
+        <h4>Întrebări</h4>
+        <ul>
+          <li><em>"Proiect nou — Terraform de la zero. Cum structurezi modulele? Cum separi environments? State unde-l ții?"</em></li>
+          <li><em>"GitHub Actions — descrie-mi pipeline-ul tău standard pentru Node + Next.js: ce job-uri, în ce ordine, ce gate-uri?"</em></li>
+          <li><strong>Secrets management</strong> — caut Secret Manager / Parameter Store, nu .env în repo, rotation policy</li>
+          <li><em>"Strategii de deploy — când folosești canary vs blue/green vs feature flags?"</em></li>
+          <li><em>"Când e Terraform overkill și folosești altceva (Pulumi, scripturi, console manual)?"</em></li>
+        </ul>
+      </div>
+    </article>
+
+    <!-- Section 6 -->
+    <article class="plan-section" id="sec-6">
+      <div class="plan-header">
+        <div class="plan-num">6</div>
+        <div class="plan-title">Leadership &amp; Delivery</div>
+        <div class="plan-badges">
+          <span class="badge time">15 min</span>
+          <span class="badge interviewer-b">Intervievator B</span>
+          <span class="badge">5 scenarii</span>
+        </div>
+      </div>
+      <div class="plan-content">
+        <p>Nu întrebări generice. <strong>Situații concrete</strong> care-l forțează să se angajeze la o decizie.</p>
+
+        <div class="scenario">
+          <div class="scenario-num">Scenariul 1 · Scope creep</div>
+          <div class="scenario-q">"Suntem la jumătatea proiectului. Clientul vine cu o cerință nouă care ar muta deadline-ul cu 3 săptămâni. PM-ul e gata să accepte. Ce faci concret, pas cu pas?"</div>
+          <div class="scenario-look"><strong>Caut:</strong> cuantifică impactul, prezintă alternative (trade scope?), nu se ascunde după PM, comunică direct, protejează echipa.</div>
+        </div>
+
+        <div class="scenario">
+          <div class="scenario-num">Scenariul 2 · Tech debt</div>
+          <div class="scenario-q">"Echipa ta livrează feature-uri rapid, dar de 3 sprinturi observi că velocity-ul scade pentru că codul devine fragil. Ce faci concret luni dimineață?"</div>
+          <div class="scenario-look"><strong>Caut:</strong> măsoară concret, creează backlog vizibil, alocă procent din sprint, comunică către PM/client cu impact business.</div>
+        </div>
+
+        <div class="scenario">
+          <div class="scenario-num">Scenariul 3 · Junior problem</div>
+          <div class="scenario-q">"Un junior din echipa ta face PR-uri cu probleme repetitive — naming inconsistent, lipsă teste, decizii arhitecturale slabe. Cum abordezi?"</div>
+          <div class="scenario-look"><strong>Caut:</strong> 1-on-1 înainte de escaladare, pair programming, mentoring structurat, follow-up vizibil.</div>
+        </div>
+
+        <div class="scenario">
+          <div class="scenario-num">Scenariul 4 · Estimare ratată — cel mai discriminator</div>
+          <div class="scenario-q">"Ai estimat un feature la 2 săptămâni. La sfârșitul săptămânii 1, e clar că e 4. Când și cum comunici cu clientul?"</div>
+          <div class="scenario-look"><strong>Caut:</strong> <strong>imediat ce știe</strong>, nu la final. Vine cu opțiuni (reduce scope, schimbă deadline, adaugă resurse). Își asumă responsabilitatea.</div>
+        </div>
+
+        <div class="scenario">
+          <div class="scenario-num">Scenariul 5 · Improvement proactiv</div>
+          <div class="scenario-q">"Dă-mi un exemplu concret de metodologie, tool sau proces pe care l-ai introdus tu în echipa ta. Cum ai vândut ideea? Ce impact a avut?"</div>
+          <div class="scenario-look"><strong>Caut:</strong> exemplu specific cu metrici (timp economisit, bug-uri reduse, satisfacție), nu fraze generice.</div>
+        </div>
+      </div>
+    </article>
+
+    <!-- Section 7 -->
+    <article class="plan-section" id="sec-7">
+      <div class="plan-header">
+        <div class="plan-num">7</div>
+        <div class="plan-title">Întrebările lui &amp; închidere</div>
+        <div class="plan-badges">
+          <span class="badge time">5–8 min</span>
+          <span class="badge">A &amp; B</span>
+        </div>
+      </div>
+      <div class="plan-content">
+        <p>Ce întrebări pune <strong>el</strong> ne spune mult despre ce-l motivează.</p>
+
+        <div class="signals-grid">
+          <div class="signal-box pos">
+            <div class="signal-box-title">Excelent</div>
+            <ul>
+              <li>Întrebări despre echipă, procese, cum lucrăm cu clienții</li>
+              <li>Întrebări despre roadmap-ul tehnic, tech debt, AI</li>
+              <li>Întrebări concrete care arată că s-a documentat</li>
+            </ul>
+          </div>
+          <div class="signal-box neg">
+            <div class="signal-box-title">Red flag</div>
+            <ul>
+              <li>Doar despre salariu și beneficii</li>
+              <li>Zero întrebări — n-a venit pregătit sau nu e curios</li>
+              <li>Întrebări generice gen "cum e cultura la voi?"</li>
+            </ul>
+          </div>
+        </div>
+
+        <p style="margin-top:16px;">Închideți cu: când îi dați feedback, pași următori.</p>
+      </div>
+    </article>
+
+  </section>
+
+  <div class="section-divider"></div>
+
+  <!-- ===== SCORING ===== -->
+  <section id="scoring">
+    <div class="section-eyebrow">După interviu</div>
+    <h2 class="section-title">Scoring</h2>
+    <p class="section-lede">Completați fiecare intervievator separat, apoi comparați. Scorul se calculează automat.</p>
+
+    <div class="scoring-card">
+      <div class="scoring-grid" id="scoring-grid"></div>
+
+      <div class="score-summary">
+        <div class="summary-stat">
+          <div class="summary-stat-label">Scor total</div>
+          <div class="summary-stat-value"><span id="total-score">0</span>/45</div>
+          <div class="summary-stat-sub" id="total-pct">0%</div>
+        </div>
+        <div class="summary-stat">
+          <div class="summary-stat-label">Medie</div>
+          <div class="summary-stat-value" id="avg-score">0.0</div>
+          <div class="summary-stat-sub">din 5</div>
+        </div>
+        <div class="summary-stat">
+          <div class="summary-stat-label">Arii completate</div>
+          <div class="summary-stat-value"><span id="filled-count">0</span>/9</div>
+          <div class="summary-stat-sub">arii evaluate</div>
+        </div>
+      </div>
+
+      <div class="recommendation" id="recommendation">
+        <div class="recommendation-title">Completează scorurile</div>
+        <div class="recommendation-sub">Recomandarea va apărea când completezi toate cele 9 arii</div>
+      </div>
+    </div>
+
+    <!-- Red flags -->
+    <div class="scoring-card">
+      <div class="panel-header" style="margin-bottom: 16px;">
+        <span class="panel-pill" style="background: var(--danger); color: white;">Red flags</span>
+        <h3 style="font-size:18px; font-weight:700;">Checklist final</h3>
+      </div>
+      <div class="checklist" id="red-flags-list"></div>
+      <div class="red-flag-counter empty" id="rf-counter">Niciun red flag bifat — bun semn</div>
+    </div>
+  </section>
+
+  <div class="section-divider"></div>
+
+  <!-- ===== PREP ===== -->
+  <section id="pregatire">
+    <div class="section-eyebrow">Înainte de interviu</div>
+    <h2 class="section-title">Pregătire intervievatori</h2>
+    <p class="section-lede">Cu 10 minute înainte de începere, parcurgeți lista de mai jos. Veți evita momentele de tăcere între voi și veți menține controlul interviului.</p>
+
+    <div class="prep-list">
+      <div class="prep-item">
+        <div class="prep-num">1</div>
+        <p><strong>Recitiți rolul</strong> (secțiunea Rolul de sus) — verificați că aveți aceleași priorități.</p>
+      </div>
+      <div class="prep-item">
+        <div class="prep-num">2</div>
+        <p><strong>Decideți cine pornește ce secțiune</strong> și cum vă semnalizați "te las să intervii".</p>
+      </div>
+      <div class="prep-item">
+        <div class="prep-num">3</div>
+        <p><strong>Pregătiți whiteboard-ul</strong> — Excalidraw / tldraw / Miro partajat și deschis în tab.</p>
+      </div>
+      <div class="prep-item">
+        <div class="prep-num">4</div>
+        <p><strong>Notițe separate</strong> — fiecare intervievator notează independent. Comparați după.</p>
+      </div>
+      <div class="prep-item">
+        <div class="prep-num">5</div>
+        <p><strong>Nu confirmați răspunsurile</strong> în timpul interviului — un "exact!" îl face să se relaxeze și nu mai aflați adâncimea.</p>
+      </div>
+      <div class="prep-item">
+        <div class="prep-num">6</div>
+        <p><strong>Lăsați tăcere</strong> — după ce răspunde, mai așteptați 2–3 secunde. Adesea adaugă singur informația cea mai utilă.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="section-divider"></div>
+
+  <!-- ===== CONCLUZII ===== -->
+  <section id="concluzii">
+    <div class="section-eyebrow">După toate secțiunile</div>
+    <h2 class="section-title">Concluzii &amp; export</h2>
+    <p class="section-lede">Punctele forte, îngrijorările și recomandarea finală. Apoi exportă întreg sumarul într-un format curat pentru distribuire.</p>
+
+    <div class="overview-grid">
+      <div class="overview-card">
+        <h3><span class="overview-icon green">+</span> Puncte forte</h3>
+        <textarea data-key="overview-strengths" placeholder="Ce a făcut excelent? Exemple concrete, momente cheie, capacități care l-au diferențiat..."></textarea>
+      </div>
+      <div class="overview-card">
+        <h3><span class="overview-icon red">!</span> Îngrijorări &amp; lipsuri</h3>
+        <textarea data-key="overview-concerns" placeholder="Unde a fost slab? Ce întrebări au rămas fără răspuns convingător? Riscuri pentru rol..."></textarea>
+      </div>
+      <div class="overview-card full">
+        <h3><span class="overview-icon blue">→</span> Overview general &amp; recomandare</h3>
+        <textarea data-key="overview-general" placeholder="Sumar general al impresiei. Justificarea recomandării finale. Eventuale condiții pentru o ofertă (mentor, perioadă de probă, follow-up tehnic etc.)..." style="min-height: 140px;"></textarea>
+      </div>
+    </div>
+
+    <div class="export-bar">
+      <div class="export-bar-text">
+        <h3>Export sumar interviu</h3>
+        <p>Generează un document curat cu toate notițele, scorurile, red flags și concluziile. Îl poți printa ca PDF sau descărca ca HTML.</p>
+      </div>
+      <div class="export-actions">
+        <button class="btn-primary" onclick="openSummary()">Vezi sumar</button>
+        <button class="btn-primary" onclick="downloadSummary()">Descarcă .html</button>
+        <button class="btn-ghost" onclick="resetAll()">Resetează</button>
+      </div>
+    </div>
+  </section>
+
+  <div class="footer">
+    Ghid Tech Lead · Linnify · pentru uz intern · datele tale sunt salvate doar local (localStorage)
+  </div>
+</div>
+
+<script>
+  // ===== Timeline data =====
+  const timelineData = {
+    90: [
+      { id: 'sec-1', label: 'Intro',            time: '0–5',    mins: 5,  color: '#7C7C75' },
+      { id: 'sec-2', label: 'System Design',    time: '5–30',   mins: 25, color: '#2D3FD3' },
+      { id: 'sec-3', label: 'Databases',        time: '30–42',  mins: 12, color: '#4A5BD8' },
+      { id: 'sec-4', label: 'AI / Agentic',     time: '42–57',  mins: 15, color: '#6B4FBB' },
+      { id: 'sec-5', label: 'DevOps',           time: '57–67',  mins: 10, color: '#0F8754' },
+      { id: 'sec-6', label: 'Leadership',       time: '67–82',  mins: 15, color: '#B85C00' },
+      { id: 'sec-7', label: 'Q&A',              time: '82–90',  mins: 8,  color: '#9A9A93' }
+    ],
+    60: [
+      { id: 'sec-1', label: 'Intro',            time: '0–3',    mins: 3,  color: '#7C7C75' },
+      { id: 'sec-2', label: 'System Design',    time: '3–23',   mins: 20, color: '#2D3FD3' },
+      { id: 'sec-3', label: 'Databases',        time: '23–30',  mins: 7,  color: '#4A5BD8' },
+      { id: 'sec-4', label: 'AI / Agentic',     time: '30–42',  mins: 12, color: '#6B4FBB' },
+      { id: 'sec-5', label: 'DevOps',           time: '42–47',  mins: 5,  color: '#0F8754' },
+      { id: 'sec-6', label: 'Leadership',       time: '47–55',  mins: 8,  color: '#B85C00' },
+      { id: 'sec-7', label: 'Q&A',              time: '55–60',  mins: 5,  color: '#9A9A93' }
+    ]
+  };
+
+  function setTimeline(total, btn) {
+    document.querySelectorAll('.timeline-toggle button').forEach(b => b.classList.remove('active'));
+    if (btn) btn.classList.add('active');
+    const data = timelineData[total];
+    const bar = document.getElementById('timeline-bar');
+    const scale = document.getElementById('timeline-scale');
+    bar.innerHTML = '';
+    scale.innerHTML = '';
+    data.forEach((s, i) => {
+      const flex = s.mins / total;
+      const block = document.createElement('div');
+      block.className = 'timeline-block';
+      block.style.flex = flex;
+      block.style.background = s.color;
+      block.title = `${s.label} · ${s.mins} min`;
+      block.innerHTML = `<div class="tb-num">${i+1}</div><div>${s.label}</div><div class="tb-time">${s.time}</div>`;
+      block.onclick = () => {
+        document.getElementById(s.id).scrollIntoView({behavior:'smooth', block:'start'});
+        document.querySelectorAll('.plan-section').forEach(p => p.classList.remove('highlighted'));
+        const tgt = document.getElementById(s.id);
+        tgt.classList.add('highlighted');
+        setTimeout(() => tgt.classList.remove('highlighted'), 1800);
+      };
+      bar.appendChild(block);
+    });
+    // scale markers
+    const markers = total === 90 ? [0, 15, 30, 45, 60, 75, 90] : [0, 10, 20, 30, 40, 50, 60];
+    markers.forEach(m => {
+      const span = document.createElement('span');
+      span.textContent = m + ' min';
+      scale.appendChild(span);
+    });
+  }
+  setTimeline(90, document.querySelector('.timeline-toggle button.active'));
+
+  // ===== Scoring grid =====
+  const scoringAreas = [
+    { key: 'arch',     label: 'Arhitectură & cloud' },
+    { key: 'db',       label: 'Baze de date' },
+    { key: 'ai',       label: 'AI / Agentic' },
+    { key: 'fullstack',label: 'Full-stack hands-on' },
+    { key: 'devops',   label: 'DevOps (Terraform, CI/CD)' },
+    { key: 'pragmatic',label: 'Pragmatism / trade-offs' },
+    { key: 'lead',     label: 'Leadership & delivery' },
+    { key: 'client',   label: 'Comunicare cu client' },
+    { key: 'proactive',label: 'Proactivitate' }
+  ];
+
+  const scoringGrid = document.getElementById('scoring-grid');
+  const scores = {};
+
+  scoringAreas.forEach(area => {
+    const row = document.createElement('div');
+    row.className = 'score-row';
+    row.innerHTML = `
+      <div class="score-label">${area.label}</div>
+      <div class="score-buttons" data-key="${area.key}">
+        ${[1,2,3,4,5].map(n => `<button class="score-btn" data-score="${n}">${n}</button>`).join('')}
+      </div>
+      <div class="score-val" id="val-${area.key}">—</div>
+    `;
+    scoringGrid.appendChild(row);
+  });
+
+  scoringGrid.addEventListener('click', e => {
+    if (!e.target.classList.contains('score-btn')) return;
+    const btn = e.target;
+    const group = btn.parentElement;
+    const key = group.dataset.key;
+    const score = parseInt(btn.dataset.score, 10);
+    group.querySelectorAll('.score-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    scores[key] = score;
+    document.getElementById('val-' + key).textContent = score;
+    updateSummary();
+  });
+
+  function updateSummary() {
+    const values = Object.values(scores);
+    const total = values.reduce((a,b) => a + b, 0);
+    const filled = values.length;
+    const avg = filled ? (total / filled).toFixed(1) : '0.0';
+    const pct = Math.round((total / 45) * 100);
+
+    document.getElementById('total-score').textContent = total;
+    document.getElementById('total-pct').textContent = pct + '%';
+    document.getElementById('avg-score').textContent = avg;
+    document.getElementById('filled-count').textContent = filled;
+
+    const rec = document.getElementById('recommendation');
+    rec.className = 'recommendation';
+    if (filled < 9) {
+      rec.innerHTML = `<div class="recommendation-title">Mai sunt ${9-filled} arii de completat</div><div class="recommendation-sub">Recomandarea va apărea când completezi toate cele 9 arii</div>`;
+    } else if (total >= 36) {
+      rec.classList.add('go');
+      rec.innerHTML = `<div class="recommendation-title">→ Ofertă</div><div class="recommendation-sub">Scor ${total}/45. Profil solid. Verifică red flags-urile înainte de decizia finală.</div>`;
+    } else if (total >= 28) {
+      rec.classList.add('discuss');
+      rec.innerHTML = `<div class="recommendation-title">→ Discuție internă</div><div class="recommendation-sub">Scor ${total}/45. Profil mixt — analizați împreună unde a fost slab și dacă e remediabil sau eliminator.</div>`;
+    } else {
+      rec.classList.add('no');
+      rec.innerHTML = `<div class="recommendation-title">→ Pas</div><div class="recommendation-sub">Scor ${total}/45. Sub pragul minim pentru rolul de Tech Lead.</div>`;
+    }
+  }
+
+  // ===== Red flags =====
+  const redFlags = [
+    'La majoritatea întrebărilor arhitecturale răspunde "depinde" fără să poată decide când e împins',
+    'Pune AI / cloud în CV dar nu poate da exemple concrete în producție',
+    'Vorbește despre tech debt teoretic dar n-a făcut nimic concret să-l combată',
+    'Vrea să rescrie totul de la zero ca primă reacție',
+    'Comunicare directă cu client = inexistentă sau evitată',
+    'Nu folosește unelte AI în munca lui zilnică',
+    'Nu pune întrebări la final sau pune doar despre beneficii',
+    'Nu poate articula trade-offs concret pentru deciziile pe care le-a luat'
+  ];
+
+  const rfList = document.getElementById('red-flags-list');
+  redFlags.forEach((flag, i) => {
+    const label = document.createElement('label');
+    label.innerHTML = `<input type="checkbox" data-i="${i}"><span>${flag}</span>`;
+    rfList.appendChild(label);
+  });
+
+  rfList.addEventListener('change', e => {
+    if (e.target.type !== 'checkbox') return;
+    const label = e.target.closest('label');
+    label.classList.toggle('checked', e.target.checked);
+    const count = rfList.querySelectorAll('input:checked').length;
+    const counter = document.getElementById('rf-counter');
+    if (count === 0) {
+      counter.className = 'red-flag-counter empty';
+      counter.textContent = 'Niciun red flag bifat — bun semn';
+    } else {
+      counter.className = 'red-flag-counter';
+      counter.textContent = `${count} red flag${count === 1 ? '' : '-uri'} bifate — discutați înainte de decizie`;
+    }
+  });
+
+  // ===== Nav active state =====
+  const navLinks = document.querySelectorAll('.nav-link');
+  const sections = document.querySelectorAll('section[id]');
+
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const id = entry.target.id;
+        navLinks.forEach(l => {
+          l.classList.toggle('active', l.getAttribute('href') === '#' + id);
+        });
+      }
+    });
+  }, { rootMargin: '-40% 0px -55% 0px' });
+
+  sections.forEach(s => observer.observe(s));
+
+  // =====================================================================
+  // ===== Persistence, notes injection, export ==========================
+  // =====================================================================
+
+  const STORAGE_KEY = 'linnify-tl-interview-v1';
+  const state = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+  state.fields = state.fields || {};
+  state.notes = state.notes || {};
+  state.scoreNotes = state.scoreNotes || {};
+  state.scores = state.scores || {};
+  state.redFlags = state.redFlags || {};
+
+  const saveInd = document.getElementById('save-indicator');
+  let saveIndTimeout, saveTimeout;
+  function showSaved() {
+    if (!saveInd) return;
+    saveInd.classList.add('visible');
+    clearTimeout(saveIndTimeout);
+    saveIndTimeout = setTimeout(() => saveInd.classList.remove('visible'), 1200);
+  }
+  function saveNow() {
+    state.scores = scores;
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    showSaved();
+  }
+  function debouncedSave() {
+    clearTimeout(saveTimeout);
+    saveTimeout = setTimeout(saveNow, 400);
+  }
+
+  function escapeHtml(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, c =>
+      ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  }
+
+  // ===== Inject notes into plan sections =====
+  const planSectionTitles = {};
+  document.querySelectorAll('.plan-section').forEach(sec => {
+    const id = sec.id;
+    const titleEl = sec.querySelector('.plan-title');
+    const title = titleEl ? titleEl.textContent.trim() : id;
+    planSectionTitles[id] = title;
+    const content = sec.querySelector('.plan-content');
+    if (!content) return;
+    const box = document.createElement('div');
+    box.className = 'note-box';
+    box.innerHTML = `
+      <div class="note-label">Notițe — ${escapeHtml(title)}</div>
+      <textarea class="note-area" data-note-key="${id}" placeholder="Răspunsuri concrete, citate, momente cheie, follow-ups..."></textarea>
+    `;
+    content.appendChild(box);
+  });
+
+  // ===== Inject note input into each score row =====
+  document.querySelectorAll('.score-row').forEach(row => {
+    const group = row.querySelector('.score-buttons');
+    if (!group) return;
+    const key = group.dataset.key;
+    const note = document.createElement('input');
+    note.type = 'text';
+    note.className = 'score-note';
+    note.placeholder = 'Notă scurtă (motiv pentru scor)...';
+    note.dataset.scoreNoteKey = key;
+    row.appendChild(note);
+  });
+
+  // ===== Bind candidate / interviewer inputs =====
+  document.querySelectorAll('input[data-key]').forEach(el => {
+    if (state.fields[el.dataset.key] !== undefined) el.value = state.fields[el.dataset.key];
+    el.addEventListener('input', () => {
+      state.fields[el.dataset.key] = el.value;
+      debouncedSave();
+    });
+  });
+
+  // Default date to today if empty
+  const dateInput = document.querySelector('input[data-key="interview-date"]');
+  if (dateInput && !dateInput.value) {
+    dateInput.value = new Date().toISOString().slice(0, 10);
+    state.fields['interview-date'] = dateInput.value;
+    saveNow();
+  }
+
+  // ===== Bind overview textareas =====
+  document.querySelectorAll('textarea[data-key]').forEach(el => {
+    if (state.fields[el.dataset.key] !== undefined) el.value = state.fields[el.dataset.key];
+    el.addEventListener('input', () => {
+      state.fields[el.dataset.key] = el.value;
+      debouncedSave();
+    });
+  });
+
+  // ===== Bind plan-section notes =====
+  document.querySelectorAll('textarea[data-note-key]').forEach(el => {
+    if (state.notes[el.dataset.noteKey]) el.value = state.notes[el.dataset.noteKey];
+    el.addEventListener('input', () => {
+      state.notes[el.dataset.noteKey] = el.value;
+      debouncedSave();
+    });
+  });
+
+  // ===== Bind score-row notes =====
+  document.querySelectorAll('input[data-score-note-key]').forEach(el => {
+    if (state.scoreNotes[el.dataset.scoreNoteKey]) el.value = state.scoreNotes[el.dataset.scoreNoteKey];
+    el.addEventListener('input', () => {
+      state.scoreNotes[el.dataset.scoreNoteKey] = el.value;
+      debouncedSave();
+    });
+  });
+
+  // ===== Restore scores =====
+  Object.keys(state.scores || {}).forEach(key => {
+    scores[key] = state.scores[key];
+    const group = document.querySelector(`.score-buttons[data-key="${key}"]`);
+    if (group) {
+      group.querySelectorAll('.score-btn').forEach(b => {
+        b.classList.toggle('active', parseInt(b.dataset.score, 10) === state.scores[key]);
+      });
+      const valEl = document.getElementById('val-' + key);
+      if (valEl) valEl.textContent = state.scores[key];
+    }
+  });
+  updateSummary();
+
+  // Hook scoring click → save
+  scoringGrid.addEventListener('click', e => {
+    if (!e.target.classList.contains('score-btn')) return;
+    debouncedSave();
+  });
+
+  // ===== Restore red flags =====
+  Object.keys(state.redFlags || {}).forEach(i => {
+    const cb = rfList.querySelector(`input[data-i="${i}"]`);
+    if (cb && state.redFlags[i]) {
+      cb.checked = true;
+      cb.closest('label').classList.add('checked');
+    }
+  });
+  function recountRedFlags() {
+    const count = rfList.querySelectorAll('input:checked').length;
+    const counter = document.getElementById('rf-counter');
+    if (count === 0) {
+      counter.className = 'red-flag-counter empty';
+      counter.textContent = 'Niciun red flag bifat — bun semn';
+    } else {
+      counter.className = 'red-flag-counter';
+      counter.textContent = `${count} red flag${count === 1 ? '' : '-uri'} bifate — discutați înainte de decizie`;
+    }
+  }
+  recountRedFlags();
+  rfList.addEventListener('change', e => {
+    if (e.target.type !== 'checkbox') return;
+    state.redFlags[e.target.dataset.i] = e.target.checked;
+    debouncedSave();
+  });
+
+  // ===== Export: build summary HTML =====
+  function buildSummary() {
+    const f = state.fields || {};
+    const candidate = f['candidate-name'] || '—';
+    const dateRaw = f['interview-date'] || '';
+    const date = dateRaw || new Date().toISOString().slice(0, 10);
+    const intA = f['interviewer-a'] || '—';
+    const intB = f['interviewer-b'] || '—';
+    const strengths = f['overview-strengths'] || '';
+    const concerns = f['overview-concerns'] || '';
+    const general = f['overview-general'] || '';
+
+    const scoreVals = Object.values(state.scores || {});
+    const total = scoreVals.reduce((a, b) => a + b, 0);
+    const filled = scoreVals.length;
+    const avg = filled ? (total / filled).toFixed(1) : '—';
+    const pct = filled === 9 ? Math.round((total / 45) * 100) : 0;
+
+    let recTitle = 'Incomplet';
+    let recColor = '#A56300';
+    let recBg = '#FBF1DC';
+    let recSub = `Au fost completate ${filled}/9 arii. Sumarul este parțial.`;
+    if (filled === 9) {
+      if (total >= 36) {
+        recTitle = '→ Ofertă';
+        recColor = '#0F8754'; recBg = '#E7F6EE';
+        recSub = `Scor ${total}/45 (${pct}%). Profil solid pentru rolul de Tech Lead. Verifică red flags-urile înainte de decizia finală.`;
+      } else if (total >= 28) {
+        recTitle = '→ Discuție internă';
+        recColor = '#A56300'; recBg = '#FBF1DC';
+        recSub = `Scor ${total}/45 (${pct}%). Profil mixt — analizați împreună unde a fost slab și dacă e remediabil.`;
+      } else {
+        recTitle = '→ Pas';
+        recColor = '#C8323A'; recBg = '#FBEBEC';
+        recSub = `Scor ${total}/45 (${pct}%). Sub pragul minim pentru rolul de Tech Lead.`;
+      }
+    }
+
+    const scoreInterpret = (s) => {
+      if (s == null) return '—';
+      if (s >= 5) return 'Excelent';
+      if (s >= 4) return 'Bun';
+      if (s >= 3) return 'OK';
+      if (s >= 2) return 'Slab';
+      return 'Foarte slab';
+    };
+
+    const scoreRowsHtml = scoringAreas.map(area => {
+      const s = state.scores[area.key];
+      const note = state.scoreNotes[area.key] || '';
+      return `<tr>
+        <td class="area">${escapeHtml(area.label)}</td>
+        <td class="score-cell ${s ? 'has-score s-' + s : ''}">${s ? s + '/5' : '—'}</td>
+        <td class="interp">${escapeHtml(scoreInterpret(s))}</td>
+        <td class="note-cell">${escapeHtml(note)}</td>
+      </tr>`;
+    }).join('');
+
+    const checkedFlags = redFlags.filter((_, i) => state.redFlags && state.redFlags[i]);
+    const redFlagsHtml = checkedFlags.length
+      ? '<ul class="rf-list">' + checkedFlags.map(f => `<li>${escapeHtml(f)}</li>`).join('') + '</ul>'
+      : '<p class="empty-text">Niciun red flag bifat.</p>';
+
+    const sectionNotesHtml = Object.entries(planSectionTitles).map(([id, title]) => {
+      const note = (state.notes && state.notes[id]) || '';
+      const noteHtml = note
+        ? `<div class="section-note-body">${escapeHtml(note).replace(/\n/g, '<br>')}</div>`
+        : `<div class="section-note-body empty-text">— fără notițe —</div>`;
+      return `<div class="section-note">
+        <h4>${escapeHtml(title)}</h4>
+        ${noteHtml}
+      </div>`;
+    }).join('');
+
+    const overviewBlock = (label, color, body) => `
+      <div class="ov-card">
+        <h3 style="color:${color}">${label}</h3>
+        <div class="ov-body">${body ? escapeHtml(body).replace(/\n/g, '<br>') : '<span class="empty-text">— necompletat —</span>'}</div>
+      </div>`;
+
+    return `<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="UTF-8">
+<title>Sumar Interviu Tech Lead · ${escapeHtml(candidate)}</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+    background: #FAFAF7;
+    color: #1A1A1A;
+    line-height: 1.6;
+    padding: 40px 20px;
+    -webkit-font-smoothing: antialiased;
+  }
+  .doc { max-width: 880px; margin: 0 auto; }
+  .head {
+    border-bottom: 2px solid #1A1A1A;
+    padding-bottom: 20px;
+    margin-bottom: 28px;
+  }
+  .head-eyebrow {
+    font-size: 11px;
+    font-weight: 700;
+    color: #2D3FD3;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+  .head h1 {
+    font-size: 32px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    margin-bottom: 4px;
+  }
+  .head .sub { color: #6B6B66; font-size: 15px; }
+
+  .meta-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 14px;
+    margin: 24px 0;
+  }
+  .meta {
+    background: white;
+    border: 1px solid #E6E4DD;
+    border-radius: 8px;
+    padding: 14px 16px;
+  }
+  .meta-label {
+    font-size: 10.5px;
+    font-weight: 700;
+    color: #9A9A93;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    margin-bottom: 4px;
+  }
+  .meta-value { font-size: 14px; font-weight: 600; }
+
+  .rec {
+    background: ${recBg};
+    border: 1px solid ${recColor};
+    border-radius: 12px;
+    padding: 22px 26px;
+    margin: 24px 0 32px;
+  }
+  .rec-title {
+    font-size: 24px;
+    font-weight: 700;
+    color: ${recColor};
+    letter-spacing: -0.01em;
+    margin-bottom: 6px;
+  }
+  .rec-sub { font-size: 14px; color: #4A4A45; }
+  .rec-meta {
+    margin-top: 14px;
+    display: flex;
+    gap: 24px;
+    flex-wrap: wrap;
+    font-size: 13px;
+  }
+  .rec-meta strong { color: #1A1A1A; }
+
+  h2.section-h {
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    margin: 32px 0 14px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid #E6E4DD;
+  }
+
+  /* Overview cards */
+  .ov-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    margin-bottom: 16px;
+  }
+  .ov-card.full { grid-column: 1 / -1; }
+  .ov-card {
+    background: white;
+    border: 1px solid #E6E4DD;
+    border-radius: 10px;
+    padding: 16px 18px;
+  }
+  .ov-card h3 {
+    font-size: 13px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    margin-bottom: 10px;
+  }
+  .ov-body { font-size: 14px; line-height: 1.6; color: #1A1A1A; }
+  .empty-text { color: #B0B0A8; font-style: italic; }
+
+  /* Score table */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+    border: 1px solid #E6E4DD;
+    border-radius: 10px;
+    overflow: hidden;
+    font-size: 13.5px;
+  }
+  th, td {
+    text-align: left;
+    padding: 11px 14px;
+    border-bottom: 1px solid #F0EEE6;
+    vertical-align: top;
+  }
+  th {
+    background: #F4F4F0;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: #6B6B66;
+  }
+  tr:last-child td { border-bottom: none; }
+  td.area { font-weight: 600; width: 25%; }
+  td.score-cell {
+    width: 70px;
+    font-family: ui-monospace, "SF Mono", Menlo, monospace;
+    font-weight: 700;
+    text-align: center;
+  }
+  td.score-cell.has-score { color: white; border-radius: 4px; }
+  td.score-cell.s-1, td.score-cell.s-2 { background: #C8323A; color: white; }
+  td.score-cell.s-3 { background: #A56300; color: white; }
+  td.score-cell.s-4, td.score-cell.s-5 { background: #0F8754; color: white; }
+  td.interp { width: 90px; color: #6B6B66; font-size: 12.5px; }
+  td.note-cell { color: #4A4A45; }
+
+  .summary-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+  .summary-stat {
+    background: white;
+    border: 1px solid #E6E4DD;
+    border-radius: 8px;
+    padding: 12px;
+    text-align: center;
+  }
+  .summary-stat-label {
+    font-size: 10.5px;
+    font-weight: 700;
+    color: #9A9A93;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: 4px;
+  }
+  .summary-stat-value {
+    font-size: 22px;
+    font-weight: 700;
+    font-family: ui-monospace, "SF Mono", Menlo, monospace;
+  }
+
+  /* Red flags */
+  .rf-list { padding-left: 22px; }
+  .rf-list li {
+    padding: 4px 0;
+    color: #C8323A;
+    font-size: 14px;
+  }
+
+  /* Section notes */
+  .section-note {
+    background: white;
+    border: 1px solid #E6E4DD;
+    border-left: 3px solid #2D3FD3;
+    border-radius: 4px 8px 8px 4px;
+    padding: 14px 18px;
+    margin-bottom: 10px;
+  }
+  .section-note h4 {
+    font-size: 14px;
+    font-weight: 700;
+    margin-bottom: 6px;
+  }
+  .section-note-body {
+    font-size: 13.5px;
+    color: #1A1A1A;
+    line-height: 1.55;
+  }
+
+  .footer {
+    margin-top: 40px;
+    padding-top: 20px;
+    border-top: 1px solid #E6E4DD;
+    text-align: center;
+    color: #9A9A93;
+    font-size: 12px;
+  }
+
+  .print-btn {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    background: #2D3FD3;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 10px 18px;
+    font-size: 13.5px;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(45,63,211,0.3);
+    font-family: inherit;
+  }
+
+  @media print {
+    body { background: white; padding: 0; }
+    .print-btn { display: none; }
+    .doc { max-width: 100%; }
+    table, .ov-card, .section-note, .meta, .summary-stat { break-inside: avoid; }
+    * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  }
+  @media (max-width: 700px) {
+    .meta-grid { grid-template-columns: 1fr 1fr; }
+    .ov-grid { grid-template-columns: 1fr; }
+    .summary-stats { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<button class="print-btn" onclick="window.print()">Printează / Salvează ca PDF</button>
+<div class="doc">
+
+  <div class="head">
+    <div class="head-eyebrow">Linnify · Sumar interviu</div>
+    <h1>${escapeHtml(candidate)}</h1>
+    <div class="sub">Rol: Tech Lead · ${escapeHtml(date)}</div>
+  </div>
+
+  <div class="meta-grid">
+    <div class="meta">
+      <div class="meta-label">Candidat</div>
+      <div class="meta-value">${escapeHtml(candidate)}</div>
+    </div>
+    <div class="meta">
+      <div class="meta-label">Data</div>
+      <div class="meta-value">${escapeHtml(date)}</div>
+    </div>
+    <div class="meta">
+      <div class="meta-label">Intervievator A</div>
+      <div class="meta-value">${escapeHtml(intA)}</div>
+    </div>
+    <div class="meta">
+      <div class="meta-label">Intervievator B</div>
+      <div class="meta-value">${escapeHtml(intB)}</div>
+    </div>
+  </div>
+
+  <div class="rec">
+    <div class="rec-title">${escapeHtml(recTitle)}</div>
+    <div class="rec-sub">${escapeHtml(recSub)}</div>
+    <div class="rec-meta">
+      <div><strong>Scor total:</strong> ${total}/45</div>
+      <div><strong>Medie:</strong> ${avg}</div>
+      <div><strong>Arii evaluate:</strong> ${filled}/9</div>
+      <div><strong>Red flags:</strong> ${checkedFlags.length}</div>
+    </div>
+  </div>
+
+  <h2 class="section-h">Concluzii</h2>
+  <div class="ov-grid">
+    ${overviewBlock('Puncte forte', '#0F8754', strengths)}
+    ${overviewBlock('Îngrijorări &amp; lipsuri', '#C8323A', concerns)}
+    <div class="ov-card full">
+      <h3 style="color:#2D3FD3">Overview general &amp; recomandare</h3>
+      <div class="ov-body">${general ? escapeHtml(general).replace(/\n/g, '<br>') : '<span class="empty-text">— necompletat —</span>'}</div>
+    </div>
+  </div>
+
+  <h2 class="section-h">Scoring detaliat</h2>
+  <div class="summary-stats">
+    <div class="summary-stat">
+      <div class="summary-stat-label">Scor total</div>
+      <div class="summary-stat-value">${total}/45</div>
+    </div>
+    <div class="summary-stat">
+      <div class="summary-stat-label">Medie</div>
+      <div class="summary-stat-value">${avg}</div>
+    </div>
+    <div class="summary-stat">
+      <div class="summary-stat-label">Arii completate</div>
+      <div class="summary-stat-value">${filled}/9</div>
+    </div>
+  </div>
+  <table>
+    <thead>
+      <tr><th>Arie</th><th style="text-align:center">Scor</th><th>Nivel</th><th>Notă</th></tr>
+    </thead>
+    <tbody>${scoreRowsHtml}</tbody>
+  </table>
+
+  <h2 class="section-h">Red flags</h2>
+  ${redFlagsHtml}
+
+  <h2 class="section-h">Notițe per secțiune</h2>
+  ${sectionNotesHtml}
+
+  <div class="footer">
+    Generat din ghidul Linnify · Tech Lead Interview · ${new Date().toLocaleString('ro-RO')}
+  </div>
+</div>
+</body>
+</html>`;
+  }
+
+  function openSummary() {
+    const html = buildSummary();
+    const blob = new Blob([html], { type: 'text/html' });
+    const url = URL.createObjectURL(blob);
+    window.open(url, '_blank');
+    setTimeout(() => URL.revokeObjectURL(url), 30000);
+  }
+
+  function downloadSummary() {
+    const html = buildSummary();
+    const cand = (state.fields['candidate-name'] || 'candidat').replace(/[^a-z0-9-]+/gi, '-').replace(/^-+|-+$/g, '').toLowerCase() || 'candidat';
+    const d = state.fields['interview-date'] || new Date().toISOString().slice(0, 10);
+    const blob = new Blob([html], { type: 'text/html' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `sumar-interviu-${cand}-${d}.html`;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(() => URL.revokeObjectURL(url), 2000);
+  }
+
+  function resetAll() {
+    if (!confirm('Sigur vrei să ștergi toate notițele, scorurile, red flags și concluziile?\n\nAceastă acțiune nu poate fi anulată.')) return;
+    localStorage.removeItem(STORAGE_KEY);
+    location.reload();
+  }
+
+  // Expose for inline onclick handlers
+  window.openSummary = openSummary;
+  window.downloadSummary = downloadSummary;
+  window.resetAll = resetAll;
+</script>
+
+</body>
+</html>
